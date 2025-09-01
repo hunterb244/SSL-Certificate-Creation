@@ -110,7 +110,9 @@ Successful login prompt:
 ruby
 Copy code
 root@Anjali-Network:~#
-Section 3 — DNS with No-IP (hunterdoesit.ddns.net)
+
+
+## Section 3 — DNS with No-IP (hunterdoesit.ddns.net)
 In No-IP dashboard, I created/edited:
 
 Hostname: hunterdoesit.ddns.net
@@ -136,7 +138,7 @@ Copy code
 ssh root@<droplet-ip>
 
 
-####Section 4 — Firewall (UFW) & Nginx Install
+## Section 4 — Firewall (UFW) & Nginx Install
 On the droplet:
 
 bash
@@ -154,7 +156,7 @@ Answer: Droplet (public server that the hostname points to).
 
 
 
-######Section 5 — Web Root & Test Page
+##Section 5 — Web Root & Test Page
 On the droplet:
 
 bash
@@ -165,7 +167,7 @@ echo "Hello from hunterdoesit.ddns.net over HTTP!" > /var/www/hunterdoesit/html/
 cat /var/www/hunterdoesit/html/index.html
 Learned that mkdir prints nothing when it succeeds (confirmed with ls).
 
-#####Section 6 — Nginx Server Block (Virtual Host)
+##Section 6 — Nginx Server Block (Virtual Host)
 First I tried nano:
 
 bash
@@ -202,7 +204,7 @@ nginx -t && systemctl reload nginx
 
 
 
-#######Section 7 — Test Over HTTP
+##Section 7 — Test Over HTTP
 From droplet:
 
 bash
@@ -216,7 +218,7 @@ I tried curl and saw command not found.
 
 Solution: test in a browser, or run curl on the droplet (which I did).
 
-#########Section 8 — SSL with Certbot (Let’s Encrypt)
+##Section 8 — SSL with Certbot (Let’s Encrypt)
 On the droplet:
 
 bash
@@ -234,7 +236,7 @@ Congratulations! You have successfully enabled HTTPS on https://hunterdoesit.ddn
 
 
 
-#####Section 9 — Verify HTTPS & Certificate
+##Section 9 — Verify HTTPS & Certificate
 From droplet:
 
 bash
@@ -253,7 +255,7 @@ openssl s_client -connect hunterdoesit.ddns.net:443 -servername hunterdoesit.ddn
 
 
 
-####Section 10 — Auto-Renew Verification
+##Section 10 — Auto-Renew Verification
 On the droplet:
 
 bash
@@ -264,7 +266,7 @@ certbot renew --dry-run           # renewal simulation complete
 
 
 
-#####Section 11 — Troubleshooting Log (My Real Questions & Fixes)
+##Section 11 — Troubleshooting Log (My Real Questions & Fixes)
 Q: “Do I run ‘Update & install Nginx’ on the VM or droplet?”
 A: On the droplet (the public server).
 
@@ -289,7 +291,7 @@ A: Tested via browser, or used curl on the droplet, which has it.
 Q: “When will I know I created the SSL certificate?”
 A: Certbot prints a success message, Nginx gets updated, and the site loads with a padlock at https://....
 
-######Section 12 — Next Steps & Hardening
+##Section 12 — Next Steps & Hardening
 On the droplet:
 
 bash
@@ -312,7 +314,7 @@ certbot certificates
 
 
 
-#####Appendix A — Command Index (Copy/Paste)
+##Appendix A — Command Index (Copy/Paste)
 
 These are all the commands I used from Sections 1-12
 bash
@@ -380,7 +382,7 @@ usermod -aG sudo anjali
 
 
 
-###Appendix B — Files & Paths Created
+##Appendix B — Files & Paths Created
 
 
 Web root:
